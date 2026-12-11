@@ -3,6 +3,8 @@
 > Fast, zero-dependency validator, parser, and bank lookup for Indian IFSC (Indian Financial System Code) numbers in Node.js, browsers, and edge workers.
 
 [![npm version](https://img.shields.io/npm/v/ifsc-code-validator.svg)](https://www.npmjs.com/package/ifsc-code-validator)
+[![npm downloads](https://img.shields.io/npm/dm/ifsc-code-validator.svg)](https://www.npmjs.com/package/ifsc-code-validator)
+[![CI](https://github.com/vjymisal0/ifsc-code-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/ifsc-code-validator/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## Features
