@@ -1,6 +1,7 @@
 {
   "name": "ifsc-code-validator",
-  "version": "1.0.1",
+  "version": "1.0.2",
+  "funding": "https://github.com/sponsors/vjymisal0",
   "description": "Zero-dependency validator, parser, and bank lookup for Indian IFSC (Indian Financial System Code) numbers.",
   "type": "module",
   "main": "./src/index.js",

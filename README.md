@@ -80,3 +80,7 @@ According to the Reserve Bank of India (RBI):
 ## License
 
 MIT © [vjymisal0](https://github.com/vjymisal0)
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0).
