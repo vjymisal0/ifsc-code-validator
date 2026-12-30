@@ -8,15 +8,19 @@ export interface IFSCParseResult {
   reason?: string;
 }
 
-export interface IFSCDownloadOptions {
+export interface IFSCValidationOptions {
+  /** Also check that the bank code is in BANK_CODES. Default: true. */
   strict?: boolean;
 }
+
+/** @deprecated Use IFSCValidationOptions. */
+export interface IFSCDownloadOptions extends IFSCValidationOptions {}
 
 export declare const BANK_CODES: Record<string, string>;
 
 export declare function normalizeIFSC(ifsc: string): string;
 
-export declare function isValidIFSC(ifsc: string, options?: IFSCDownloadOptions): boolean;
+export declare function isValidIFSC(ifsc: string, options?: IFSCValidationOptions | null): boolean;
 
 export declare function parseIFSC(ifsc: string): IFSCParseResult;
 

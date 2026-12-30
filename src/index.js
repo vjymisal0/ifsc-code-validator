@@ -18,12 +18,12 @@ export function normalizeIFSC(ifsc) {
  * Checks format and optionally validates whether the bank code prefix is recognized.
  *
  * @param {string} ifsc - The IFSC string to validate
- * @param {Object} [options]
- * @param {boolean} [options.strict=true] - If true, checks whether the 4-letter bank code exists in RBI registry
+ * @param {Object | null} [options]
+ * @param {boolean} [options.strict=true] - If true, checks whether the 4-letter bank code is in BANK_CODES
  * @returns {boolean}
  */
 export function isValidIFSC(ifsc, options = {}) {
-  const { strict = true } = options;
+  const { strict = true } = options ?? {};
   const clean = normalizeIFSC(ifsc);
 
   if (!clean || clean.length !== 11) return false;
@@ -39,6 +39,7 @@ export function isValidIFSC(ifsc, options = {}) {
 
 /**
  * Returns bank details associated with the IFSC code.
+ * `valid` is about the format only. Check `isKnownBank` to see if the bank code is in BANK_CODES.
  *
  * @param {string} ifsc
  * @returns {{

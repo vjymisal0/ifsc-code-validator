@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { isValidIFSC, parseIFSC, getBankName, normalizeIFSC, BANK_CODES } from '../src/index.js';
 
 test('normalizeIFSC', () => {
@@ -67,4 +68,49 @@ test('getBankName', () => {
 test('BANK_CODES contains major banks', () => {
   assert.ok(Object.keys(BANK_CODES).length > 40);
   assert.equal(BANK_CODES['SBIN'], 'State Bank of India');
+});
+
+test('bank names match the source list', () => {
+  assert.equal(getBankName('UCBA'), 'UCO Bank');
+  assert.equal(getBankName('SRCB'), 'Saraswat Co-operative Bank');
+  assert.equal(getBankName('MSNU'), 'Mehsana Urban Co-operative Bank');
+  assert.equal(getBankName('SBLS'), 'Samarth Sahakari Bank');
+  assert.equal(getBankName('USFB'), 'Ujjivan Small Finance Bank');
+});
+
+test('banks listed under a wrong code have their real one', () => {
+  for (const [wrong, right, name] of [
+    ['RBLN', 'RATN', 'RBL Bank'],
+    ['EQTX', 'ESFB', 'Equitas Small Finance Bank'],
+    ['NSDL', 'NSPB', 'NSDL Payments Bank'],
+    ['MUCB', 'BOTM', 'MUFG Bank']
+  ]) {
+    assert.equal(getBankName(right), name);
+    assert.equal(isValidIFSC(`${right}0000001`), true);
+    assert.equal(getBankName(wrong), null);
+    assert.equal(isValidIFSC(`${wrong}0000001`), false);
+    assert.equal(isValidIFSC(`${wrong}0000001`, { strict: false }), true);
+  }
+});
+
+test('strict mode accepts banks that were missing from the list', () => {
+  for (const code of ['ESMF', 'UJVN', 'UNBA', 'SURY', 'CIUB', 'PKGB', 'RBIS']) {
+    assert.equal(isValidIFSC(`${code}0000001`), true, code);
+  }
+});
+
+test('BANK_CODES has no repeated or badly written entry', async () => {
+  const source = await readFile(new URL('../src/bankCodes.js', import.meta.url), 'utf8');
+  const keys = [...source.matchAll(/^  '?([A-Z]+)'?: /gm)].map((match) => match[1]);
+  assert.deepEqual(keys, [...new Set(keys)]);
+  assert.equal(keys.length, Object.keys(BANK_CODES).length);
+  for (const [code, name] of Object.entries(BANK_CODES)) {
+    assert.match(code, /^[A-Z]{4}$/);
+    assert.ok(name && name === name.trim(), code);
+  }
+});
+
+test('isValidIFSC treats null options as no options', () => {
+  assert.equal(isValidIFSC('SBIN0000001', null), true);
+  assert.equal(isValidIFSC('ZZZZ0000001', null), false);
 });
